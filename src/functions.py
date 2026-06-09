@@ -56,3 +56,16 @@ def visualizar_aparelhos():
             print("\nAparelhos que cadastrados")
         for i, ler in enumerate(ler, start=1):
             print(f"{i} - Nome: {ler[0]} - Setor: {ler[1]} - Voltagem: {ler[2]}")
+
+def leitura_serial():
+    import serial
+    import time
+
+    ser = serial.Serial('COM3', 9600)
+    time.sleep(2)
+
+    while True:
+        if ser.in_waiting > 0:
+            linha = ser.readline().decode('utf-8').rstrip()
+            print(f"Leitura do Arduino: {linha}")#teste
+            return linha
